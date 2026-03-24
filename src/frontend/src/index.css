@@ -1,0 +1,102 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* Primary navy #0B2236 */
+    --primary: 0.22 0.056 215;
+    --primary-foreground: 1 0 0;
+
+    /* Dark navy #061A2C */
+    --navy-dark: 0.15 0.04 215;
+
+    /* Accent orange #F28C28 */
+    --accent: 0.73 0.17 55;
+    --accent-foreground: 1 0 0;
+
+    /* Background */
+    --background: 1 0 0;
+    --foreground: 0.18 0.01 265;
+
+    /* Card */
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.01 265;
+
+    /* Muted / gray bg #F3F5F7 */
+    --muted: 0.97 0.005 240;
+    --muted-foreground: 0.53 0.012 265;
+
+    /* Borders #E6E9EE */
+    --border: 0.92 0.01 240;
+    --input: 0.92 0.01 240;
+    --ring: 0.73 0.17 55;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.01 265;
+
+    --secondary: 0.97 0.005 240;
+    --secondary-foreground: 0.22 0.056 215;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --chart-1: 0.73 0.17 55;
+    --chart-2: 0.22 0.056 215;
+    --chart-3: 0.6 0.118 184;
+    --chart-4: 0.828 0.189 84;
+    --chart-5: 0.769 0.188 70;
+
+    --sidebar: 0.22 0.056 215;
+    --sidebar-foreground: 1 0 0;
+    --sidebar-primary: 0.73 0.17 55;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.28 0.06 215;
+    --sidebar-accent-foreground: 1 0 0;
+    --sidebar-border: 0.3 0.05 215;
+    --sidebar-ring: 0.73 0.17 55;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", "Plus Jakarta Sans", sans-serif;
+  }
+}
+
+@layer components {
+  .btn-orange {
+    @apply bg-accent text-white font-semibold px-6 py-3 rounded-lg hover:opacity-90 transition-all duration-200 inline-flex items-center gap-2;
+  }
+
+  .btn-navy {
+    @apply bg-primary text-white font-semibold px-6 py-3 rounded-lg hover:opacity-90 transition-all duration-200 inline-flex items-center gap-2;
+  }
+
+  .btn-navy-outline {
+    @apply border-2 border-white text-white font-semibold px-6 py-3 rounded-lg hover:bg-white hover:text-primary transition-all duration-200 inline-flex items-center gap-2;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold text-primary mb-2;
+  }
+
+  .section-subtitle {
+    @apply text-muted-foreground text-base mb-10;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+  }
+}
