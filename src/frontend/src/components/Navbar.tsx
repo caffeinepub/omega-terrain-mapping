@@ -1,5 +1,5 @@
 import { Link, useRouter } from "@tanstack/react-router";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Globe, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const services = [
@@ -44,34 +44,17 @@ export default function Navbar() {
           {/* Logo */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 shrink-0"
+            className="flex items-center gap-3 shrink-0"
             data-ocid="nav.link"
           >
-            <div
-              className="w-9 h-9 rounded-lg flex items-center justify-center"
-              style={{ background: "oklch(0.73 0.17 55)" }}
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 36 36"
-                fill="none"
-                className="w-6 h-6"
-              >
-                <path
-                  d="M18 4C10.268 4 4 10.268 4 18C4 25.732 10.268 32 18 32C25.732 32 32 25.732 32 18C32 10.268 25.732 4 18 4ZM18 8C23.523 8 28 12.477 28 18C28 23.523 23.523 28 18 28C12.477 28 8 23.523 8 18C8 12.477 12.477 8 18 8Z"
-                  fill="white"
-                />
-                <path d="M18 12L22 20H14L18 12Z" fill="white" />
-                <circle cx="18" cy="22" r="2" fill="white" />
-              </svg>
-            </div>
-            <div>
-              <div className="text-white font-bold text-sm leading-tight">
-                Omega Terrain
-              </div>
-              <div className="text-white/70 text-xs leading-tight">
-                Mapping Pvt. Ltd.
-              </div>
+            <Globe className="w-9 h-9 text-accent shrink-0" />
+            <div className="flex flex-col leading-tight">
+              <span className="font-bold text-white text-lg tracking-wide">
+                Omega Terrain Mapping
+              </span>
+              <span className="text-white/70 text-xs font-normal tracking-wider">
+                Pvt. Ltd.
+              </span>
             </div>
           </Link>
 

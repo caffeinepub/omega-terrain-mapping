@@ -10,7 +10,7 @@ import {
 
 const certs = [
   {
-    title: "ISO 9001:2015",
+    title: "ISO Standard",
     org: "Bureau of Indian Standards (BIS)",
     desc: "Quality Management System certification ensuring consistent, high-quality service delivery across all projects. Covers drone operations, data processing, and deliverable quality.",
     icon: <Award className="w-8 h-8 text-accent" />,

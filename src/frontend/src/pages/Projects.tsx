@@ -1,129 +1,117 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Filter, Layers, MapPin } from "lucide-react";
+import { ArrowRight, Filter, Layers, MapPin, Star } from "lucide-react";
 import { useState } from "react";
 
 const projects = [
   {
     id: 1,
-    title: "Rajiv Gandhi International Airport Expansion Survey",
-    client: "Airport Authority of India (AAI)",
+    title: "APMB Coastal Drone Survey (120 Sq. Km)",
+    client: "Andhra Pradesh Maritime Board",
     clientType: "Government",
-    location: "Hyderabad, Telangana",
-    scope:
-      "Topographic survey + drone mapping for runway expansion and terminal development",
-    area: "850 Acres",
-    outputs: [
-      "KML/KMZ files",
-      "AutoCAD DWG drawings",
-      "3D DSM",
-      "A0 topographic maps",
-    ],
-    results:
-      "Delivered in 12 days vs. estimated 60 days by traditional methods. 98.5% accuracy validated by AAI.",
+    location: "Nellore District",
+    scope: "Large-scale drone survey & coastal mapping",
+    area: "120 Sq. Km",
+    outputs: ["Orthomosaic", "Coastal GIS Layers", "DEM", "Feature Extraction"],
+    flagship: true,
     category: "Government",
-    img: "/assets/generated/project-airport-survey.dim_600x400.jpg",
+    img: "/assets/generated/project-coastal-drone.dim_800x500.jpg",
   },
   {
     id: 2,
-    title: "NH-44 Highway Corridor Mapping",
-    client: "National Highways Authority of India (NHAI)",
+    title: "Dagadarthi Airport Survey (1380 Acres)",
+    client: "Andhra Pradesh Airports Development Corporation Limited",
     clientType: "Government",
-    location: "Nagpur–Hyderabad Stretch, Maharashtra/Telangana",
-    scope: "LiDAR + drone corridor survey for highway widening project design",
-    area: "120 km Corridor",
-    outputs: [
-      "LiDAR point cloud",
-      "DTM/DSM",
-      "Cross-section profiles",
-      "AutoCAD alignment drawings",
-    ],
-    results:
-      "2cm accuracy along entire 120km stretch. Inaccessible terrain covered without ground access issues. 45-day saving vs. traditional survey.",
+    location: "Nellore District",
+    scope: "DGPS + Drone Mapping | Boundary Finalization | GIS Outputs",
+    area: "1380 Acres",
+    outputs: ["DGPS Survey", "Drone Mapping", "Boundary Maps", "GIS Outputs"],
+    flagship: false,
     category: "Government",
-    img: "/assets/generated/project-highway-corridor.dim_600x400.jpg",
+    img: "/assets/generated/project-airport-survey.dim_800x500.jpg",
   },
   {
     id: 3,
-    title: "Smart City Land Parcel Survey",
-    client: "Pune Municipal Corporation",
+    title: "Kurnool Airport Mapping Project",
+    client: "Andhra Pradesh Airports Development Corporation Limited",
     clientType: "Government",
-    location: "Pune, Maharashtra",
-    scope:
-      "GIS mapping of all land parcels for Smart City Mission digital land records",
-    area: "1,200 Acres",
-    outputs: [
-      "GIS SHP database",
-      "Land parcel KML",
-      "Municipal zone maps",
-      "Web GIS integration",
-    ],
-    results:
-      "50,000+ land parcels mapped and digitized. Complete GIS database delivered for Smart City Mission compliance.",
+    location: "Kurnool",
+    scope: "High-Resolution Survey | Contours | Elevation Models",
+    area: "1100 Acres",
+    outputs: ["High-Resolution Survey", "Contours", "Elevation Models"],
+    flagship: false,
     category: "Government",
-    img: "/assets/generated/project-smart-city.dim_600x400.jpg",
+    img: "/assets/generated/project-airport-survey.dim_800x500.jpg",
   },
   {
     id: 4,
-    title: "Industrial Estate Development Survey",
-    client: "Gujarat Industrial Development Corporation (GIDC) Partner",
-    clientType: "Infrastructure",
-    location: "Vadodara, Gujarat",
-    scope: "Topographic and boundary survey for industrial plot development",
-    area: "450 Acres",
-    outputs: [
-      "Boundary demarcation maps",
-      "Plot layout CAD",
-      "Contour maps",
-      "PDF reports",
-    ],
-    results:
-      "Survey completed in 8 days. Plot boundaries defined with legal accuracy. Ready for RERA registration.",
-    category: "Infrastructure",
-    img: "/assets/generated/project-industrial-estate.dim_600x400.jpg",
+    title: "Karedu Village Mapping (500+ Acres)",
+    client: "Andhra Pradesh Maritime Board",
+    clientType: "Government",
+    location: "Karedu",
+    scope: "Drone Survey | Parcel Mapping | GIS Database",
+    area: "500+ Acres",
+    outputs: ["Drone Survey", "Parcel Maps", "GIS Database"],
+    flagship: false,
+    category: "Government",
+    img: "/assets/generated/project-village-mapping.dim_800x500.jpg",
   },
   {
     id: 5,
-    title: "Irrigation Canal Contour Survey",
-    client: "Maharashtra Water Resources Department",
+    title: "Coal Stockpile LiDAR Survey (35 Acres)",
+    client: "APGENCO",
     clientType: "Government",
-    location: "Aurangabad District, Maharashtra",
+    location: "Dr. Narla Tata Rao Thermal Power Station (Dr NTTPS)",
     scope:
-      "Contour and cross-section survey for canal alignment and capacity optimization",
-    area: "80 km Canal Stretch",
-    outputs: [
-      "Contour maps at 0.5m interval",
-      "Cross-section drawings",
-      "DEM",
-      "AutoCAD canal profile",
-    ],
-    results:
-      "Accurate contour data enabled engineers to redesign 3 canal sections, saving ₹2.3 crore in earthwork costs.",
-    category: "Government",
-    img: "/assets/generated/project-canal-survey.dim_600x400.jpg",
+      "LiDAR point cloud survey for volume analysis and 3D modeling of coal stockpiles",
+    area: "35 Acres",
+    outputs: ["LiDAR Point Cloud", "Volume Analysis", "3D Models"],
+    flagship: false,
+    category: "Infrastructure",
+    img: "/assets/generated/project-lidar-coal.dim_800x500.jpg",
   },
   {
     id: 6,
-    title: "Wind Farm Site Assessment Survey",
-    client: "ReNew Power (Renewable Energy Developer)",
-    clientType: "Real Estate",
-    location: "Jodhpur District, Rajasthan",
-    scope:
-      "Large-area drone survey for wind turbine placement optimization and terrain analysis",
-    area: "2,000 Acres",
-    outputs: [
-      "DSM / DEM",
-      "Slope & wind exposure analysis",
-      "KML turbine placement map",
-      "PDF feasibility report",
-    ],
-    results:
-      "Identified 12 optimal turbine placements. 18% better wind yield projected vs. manual assessment. Survey done in 6 days.",
+    title: "Infrastructure Layout Survey",
+    client: "Private Developer",
+    clientType: "Infrastructure",
+    location: "Vijayawada Region",
+    scope: "Orthomosaic | Layout Planning | Contours",
+    area: "N/A",
+    outputs: ["Orthomosaic", "Layout Planning", "Contours"],
+    flagship: false,
     category: "Infrastructure",
-    img: "/assets/generated/project-wind-farm.dim_600x400.jpg",
+    img: "/assets/generated/project-infrastructure.dim_800x500.jpg",
+  },
+  {
+    id: 7,
+    title: "Land Development Terrain Mapping",
+    client: "Private Developer",
+    clientType: "Infrastructure",
+    location: "Guntur Region",
+    scope: "DEM/DTM | Site Analysis | Elevation Study",
+    area: "N/A",
+    outputs: ["DEM/DTM", "Site Analysis", "Elevation Study"],
+    flagship: false,
+    category: "Infrastructure",
+    img: "/assets/generated/project-terrain-dem.dim_800x500.jpg",
+  },
+  {
+    id: 8,
+    title: "Satellite-Based AWD Monitoring",
+    client: "Government / Agriculture",
+    clientType: "Government",
+    location: "Telangana",
+    scope:
+      "Satellite-based Alternate Wetting and Drying monitoring for paddy fields",
+    area: "Multi-District",
+    outputs: ["NDWI Analysis", "AWD Reports", "GIS Dashboard"],
+    flagship: false,
+    category: "Government",
+    img: "/assets/generated/project-agri-satellite.dim_800x500.jpg",
   },
 ];
 
-const categories = ["All", "Government", "Infrastructure", "Real Estate"];
+const categories = ["All", "Government", "Infrastructure"];
 
 export default function Projects() {
   const [active, setActive] = useState("All");
@@ -196,7 +184,11 @@ export default function Projects() {
             {filtered.map((p, i) => (
               <div
                 key={p.id}
-                className="bg-white rounded-2xl overflow-hidden border border-border shadow-card card-hover"
+                className={`bg-white rounded-2xl overflow-hidden border shadow-card card-hover ${
+                  p.flagship
+                    ? "border-amber-400 ring-2 ring-amber-300"
+                    : "border-border"
+                }`}
                 data-ocid={`projects.item.${i + 1}`}
               >
                 <div className="relative h-52 overflow-hidden">
@@ -213,7 +205,12 @@ export default function Projects() {
                         "linear-gradient(to top, oklch(0.15 0.04 215 / 0.8), transparent)",
                     }}
                   />
-                  <div className="absolute top-3 left-3">
+                  <div className="absolute top-3 left-3 flex gap-2">
+                    {p.flagship && (
+                      <span className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-semibold bg-amber-400 text-amber-900">
+                        <Star className="w-3 h-3 fill-current" /> Flagship
+                      </span>
+                    )}
                     <span
                       className="text-xs px-2.5 py-1 rounded-full text-white font-medium"
                       style={{
@@ -244,9 +241,9 @@ export default function Projects() {
                   <p className="text-xs text-muted-foreground leading-relaxed mb-4">
                     {p.scope}
                   </p>
-                  <div className="mb-4">
+                  <div className="mb-2">
                     <p className="text-xs font-semibold text-primary mb-2">
-                      Outputs Delivered:
+                      Deliverables:
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {p.outputs.map((o) => (
@@ -258,14 +255,6 @@ export default function Projects() {
                         </span>
                       ))}
                     </div>
-                  </div>
-                  <div className="pt-4 border-t border-border">
-                    <p className="text-xs font-semibold text-primary mb-1">
-                      Results:
-                    </p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      {p.results}
-                    </p>
                   </div>
                 </div>
               </div>

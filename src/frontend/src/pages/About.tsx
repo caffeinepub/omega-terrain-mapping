@@ -45,7 +45,7 @@ const milestones = [
   },
   {
     year: "2019",
-    event: "Obtained DGCA approval and ISO 9001:2015 certification",
+    event: "Obtained DGCA approval and ISO Standard certification",
   },
   {
     year: "2020",
@@ -296,7 +296,7 @@ export default function About() {
               {[
                 "DGCA certified drone operators with 1000+ flight hours",
                 "Sub-2cm accuracy using RTK/PPK GPS technology",
-                "ISO 9001:2015 quality management certification",
+                "ISO Standard quality management certification",
                 "Deliverables in KML, CAD, PDF, and A0/A1 print formats",
                 "Experienced in government tenders and compliance",
                 "Pan-India operations with 18+ states covered",

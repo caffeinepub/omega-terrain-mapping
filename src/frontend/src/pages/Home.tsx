@@ -22,7 +22,7 @@ const stats = [
   { value: "500+", label: "Projects Completed", sub: "Across India" },
   { value: "2,00,000+", label: "Acres Mapped", sub: "High precision" },
   { value: "50+", label: "Enterprise Clients", sub: "Govt & private" },
-  { value: "ISO", label: "9001:2015 Certified", sub: "DGCA Approved" },
+  { value: "ISO", label: "Standard Outputs", sub: "KML · CAD · GIS · DEM" },
 ];
 
 const services = [
@@ -72,7 +72,7 @@ const whyUs = [
   {
     icon: <Award className="w-6 h-6 text-accent" />,
     title: "Govt. Certified",
-    desc: "ISO 9001:2015 certified and DGCA approved operator trusted by AAI, NHAI, and state departments.",
+    desc: "ISO Standard certified and DGCA approved operator trusted by APMB, APDACL, and state departments.",
   },
   {
     icon: <TrendingUp className="w-6 h-6 text-accent" />,
@@ -81,27 +81,37 @@ const whyUs = [
   },
 ];
 
+// Same projects as the Projects page (top 3 featured)
 const projects = [
   {
-    title: "Kurnool Airport Survey",
-    client: "Airport Authority of India",
-    location: "Kurnool, Andhra Pradesh",
-    area: "1100 Acres",
-    img: "/assets/generated/project-airport-survey.dim_600x400.jpg",
+    title: "APMB Coastal Drone Survey (120 Sq. Km)",
+    client: "Andhra Pradesh Maritime Board",
+    location: "Nellore District",
+    area: "120 Sq. Km",
+    category: "Government",
+    flagship: true,
+    outputs: ["Orthomosaic", "Coastal GIS Layers", "DEM", "Feature Extraction"],
+    img: "/assets/generated/project-coastal-drone.dim_800x500.jpg",
   },
   {
-    title: "NH-44 Highway Corridor Mapping",
-    client: "NHAI",
-    location: "Nagpur–Hyderabad Stretch",
-    area: "120 km Corridor",
-    img: "/assets/generated/project-highway-corridor.dim_600x400.jpg",
+    title: "Dagadarthi Airport Survey (1380 Acres)",
+    client: "AP Airports Development Corporation",
+    location: "Nellore District",
+    area: "1380 Acres",
+    category: "Government",
+    flagship: false,
+    outputs: ["DGPS Survey", "Drone Mapping", "Boundary Maps", "GIS Outputs"],
+    img: "/assets/generated/project-airport-survey.dim_800x500.jpg",
   },
   {
-    title: "Smart City Land Parcel Survey",
-    client: "Pune Municipal Corporation",
-    location: "Pune, Maharashtra",
-    area: "1,200 Acres",
-    img: "/assets/generated/project-smart-city.dim_600x400.jpg",
+    title: "Coal Stockpile LiDAR Survey (35 Acres)",
+    client: "APGENCO – Dr. NTTPS",
+    location: "Dr. Narla Tata Rao Thermal Power Station",
+    area: "35 Acres",
+    category: "Infrastructure",
+    flagship: false,
+    outputs: ["LiDAR Point Cloud", "Volume Analysis", "3D Models"],
+    img: "/assets/generated/project-lidar-coal.dim_800x500.jpg",
   },
 ];
 
@@ -136,23 +146,23 @@ const steps = [
 const testimonials = [
   {
     quote:
-      "Omega Terrain completed our 850-acre airport survey in just 12 days with 98.5% accuracy. Exceptional professionalism and technical capability.",
-    name: "Rajesh Kumar",
-    designation: "Chief Engineer, AAI",
+      "Omega Terrain completed our 120 Sq. Km coastal drone survey for the Andhra Pradesh Maritime Board with outstanding precision. The Orthomosaic and GIS deliverables exceeded all expectations.",
+    name: "V. Suresh Kumar",
+    designation: "Project Manager, AP Maritime Board",
     rating: 5,
   },
   {
     quote:
-      "The GIS deliverables from Omega Terrain transformed our urban planning workflow. Their team understood our requirements perfectly.",
-    name: "Priya Deshmukh",
-    designation: "Deputy Commissioner, PMC",
+      "The DGPS and drone mapping for Dagadarthi Airport was completed on schedule with excellent boundary finalization outputs. Omega Terrain is our go-to geospatial partner.",
+    name: "K. Ramana Reddy",
+    designation: "Senior Engineer, AP Airports Dev. Corp.",
     rating: 5,
   },
   {
     quote:
-      "We trusted Omega for our 120km highway corridor survey. The accuracy, speed, and quality of deliverables exceeded all expectations.",
-    name: "Anil Sharma",
-    designation: "Project Director, NHAI",
+      "The LiDAR-based coal stockpile survey at Dr. NTTPS gave us highly accurate volume analysis and 3D models. Omega Terrain delivered a technically superior output with minimal disruption to operations.",
+    name: "P. Srinivas Rao",
+    designation: "General Manager, APGENCO",
     rating: 5,
   },
 ];
@@ -215,8 +225,8 @@ export default function Home() {
               &amp; Geospatial Intelligence
             </h1>
             <p className="text-white/75 text-base lg:text-lg leading-relaxed mb-8">
-              Trusted by AAI, NHAI, and 50+ enterprise clients across India.
-              Sub-centimeter accuracy, 10x faster delivery, and complete
+              Trusted by APMB, APDACL, APGENCO and 50+ enterprise clients across
+              India. Sub-centimeter accuracy, 10x faster delivery, and complete
               end-to-end geospatial solutions — from aerial data capture to
               final CAD and KML outputs.
             </p>
@@ -419,7 +429,7 @@ export default function Home() {
                 },
                 {
                   icon: <Award className="w-8 h-8 text-white" />,
-                  label: "ISO 9001:2015 & DGCA",
+                  label: "ISO Standard & DGCA",
                   bg: "oklch(0.22 0.056 215)",
                 },
               ].map((item) => (
@@ -476,20 +486,31 @@ export default function Home() {
                         "linear-gradient(to top, oklch(0.15 0.04 215 / 0.85), transparent)",
                     }}
                   />
-                  <div className="absolute bottom-3 left-4">
+                  <div className="absolute bottom-3 left-4 flex gap-2">
                     <span
                       className="text-xs px-2 py-1 rounded-full text-white font-medium"
                       style={{ background: "oklch(0.73 0.17 55 / 0.9)" }}
                     >
-                      Government
+                      {p.category}
                     </span>
+                    {p.flagship && (
+                      <span
+                        className="text-xs px-2 py-1 rounded-full font-bold"
+                        style={{
+                          background: "oklch(0.85 0.18 80)",
+                          color: "oklch(0.2 0.05 80)",
+                        }}
+                      >
+                        ★ Flagship
+                      </span>
+                    )}
                   </div>
                 </div>
                 <div className="p-5">
                   <h3 className="font-semibold text-primary text-sm mb-2 leading-snug">
                     {p.title}
                   </h3>
-                  <div className="flex flex-col gap-1 text-xs text-muted-foreground">
+                  <div className="flex flex-col gap-1 text-xs text-muted-foreground mb-3">
                     <span className="flex items-center gap-1">
                       <MapPin className="w-3 h-3 text-accent" /> {p.location}
                     </span>
@@ -497,6 +518,16 @@ export default function Home() {
                       <Layers className="w-3 h-3 text-accent" /> {p.area} ·{" "}
                       {p.client}
                     </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    {p.outputs.slice(0, 3).map((o) => (
+                      <span
+                        key={o}
+                        className="text-xs px-2 py-0.5 rounded-full border border-border text-muted-foreground"
+                      >
+                        {o}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -634,7 +665,7 @@ export default function Home() {
               </button>
             </Link>
             <a
-              href="https://wa.me/919876543210"
+              href="https://wa.me/917702307433"
               target="_blank"
               rel="noopener noreferrer"
               className="px-8 py-3.5 rounded-lg font-semibold border-2 border-white/40 text-white hover:bg-white/10 transition-all inline-flex items-center gap-2"
